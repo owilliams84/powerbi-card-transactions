@@ -8,10 +8,12 @@ table Metrics
 		formatString: #,0
 		lineageTag: ca6e86b6-7f25-551a-8578-7dac13bc2f98
 
+	/// Attempts the bank approved. Includes refunds, which are approved rows with a negative amount.
 	measure 'Approved Transactions' = CALCULATE([Transactions], KEEPFILTERS('Outcome'[Is Approved] = "Yes"))
 		formatString: #,0
 		lineageTag: 7b5cdafc-a8b0-51f8-8f2c-212355ca3a79
 
+	/// Attempts the bank did not approve.
 	measure 'Declined Transactions' = CALCULATE([Transactions], KEEPFILTERS('Outcome'[Is Approved] = "No"))
 		formatString: #,0
 		lineageTag: 4bafa0be-c049-5861-8a28-5a9137c6b1a5
@@ -33,14 +35,17 @@ table Metrics
 		formatString: \$#,0
 		lineageTag: 76dad178-d7f5-5bc3-b927-f0536df1d929
 
+	/// Sum of the positive amounts on approved rows. Spend before refunds are netted off.
 	measure 'Purchase Value' = CALCULATE(SUM('Transactions'[Amount]), KEEPFILTERS('Outcome'[Is Approved] = "Yes"), 'Transactions'[Amount] > 0)
 		formatString: \$#,0
 		lineageTag: 2d6ce45b-4987-5b23-abd4-e8692034555d
 
+	/// Count of approved rows with a negative amount.
 	measure Refunds = CALCULATE([Transactions], KEEPFILTERS('Outcome'[Is Approved] = "Yes"), 'Transactions'[Amount] < 0)
 		formatString: #,0
 		lineageTag: e1172ee8-f84b-5142-b542-710c135753d5
 
+	/// Sum of the negative amounts on approved rows, so the figure is itself negative.
 	measure 'Refund Value' = CALCULATE(SUM('Transactions'[Amount]), KEEPFILTERS('Outcome'[Is Approved] = "Yes"), 'Transactions'[Amount] < 0)
 		formatString: \$#,0
 		lineageTag: 3db50a47-e614-5201-a9ad-95360376b28b
@@ -66,18 +71,22 @@ table Metrics
 		formatString: #,0
 		lineageTag: 99c25ce0-7ed4-5e3a-a939-ba64674f6653
 
+	/// Clients with at least one attempt in the period, approved or not.
 	measure 'Active Clients' = DISTINCTCOUNT('Transactions'[Client Key])
 		formatString: #,0
 		lineageTag: bbfbc4b3-d1f0-53d2-bfc8-47c72f99a830
 
+	/// Approved transactions divided by active cards. The card count includes cards whose only attempts were declined.
 	measure 'Transactions per Card' = DIVIDE([Approved Transactions], [Active Cards])
 		formatString: 0.0
 		lineageTag: 0d59932a-42db-5cb9-854a-37c1333386c5
 
+	/// Spend divided by active cards. The card count includes cards whose only attempts were declined.
 	measure 'Spend per Card' = DIVIDE([Spend], [Active Cards])
 		formatString: \$#,0
 		lineageTag: 352a0304-3c1d-5b34-8138-ab4d726ad790
 
+	/// Spend divided by active clients. The client count includes clients whose only attempts were declined.
 	measure 'Spend per Client' = DIVIDE([Spend], [Active Clients])
 		formatString: \$#,0
 		lineageTag: 96a8e24f-dfbc-537b-8ba3-2d8c28846b52
@@ -124,6 +133,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 87af5ef4-7060-5a4d-a305-912775a60235
 
+	/// Rows labelled as fraud. Only labelled rows can count, so read it against Labelled Transactions and not against every attempt.
 	measure 'Fraud Transactions' = CALCULATE([Transactions], KEEPFILTERS('Fraud Status'[Is Fraud] = "Yes"))
 		formatString: #,0
 		lineageTag: 9d2362a0-5c6c-588b-a470-349d2d20acdf
@@ -141,6 +151,7 @@ table Metrics
 		formatString: 0.0
 		lineageTag: 5d15630e-d239-54b8-bf7e-8acaf552dc72
 
+	/// Sum of the amounts on rows labelled as fraud, approved or declined.
 	measure 'Fraud Value' = CALCULATE(SUM('Transactions'[Amount]), KEEPFILTERS('Fraud Status'[Is Fraud] = "Yes"))
 		formatString: \$#,0
 		lineageTag: 0cdb8639-230d-5b7a-a522-69bf842e64b9
@@ -158,10 +169,12 @@ table Metrics
 		formatString: 0.00%
 		lineageTag: b14ab227-ec4b-5b29-a0c7-51f689e80c1a
 
+	/// Distinct cards with at least one row labelled as fraud in the period.
 	measure 'Cards Hit by Fraud' = CALCULATE([Active Cards], KEEPFILTERS('Fraud Status'[Is Fraud] = "Yes"))
 		formatString: #,0
 		lineageTag: c0eae93b-fd46-50b8-b42b-1bb221e68d30
 
+	/// Fraud value divided by fraud transactions. Blank where there is no labelled fraud.
 	measure 'Average Fraud Transaction' =
 			DIVIDE(
 			    [Fraud Value],
@@ -176,6 +189,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: aab8aa9e-3f0f-5d5d-9d35-ca9273bf6b81
 
+	/// Chip transactions as a share of all attempts in view, approved or not.
 	measure 'Chip Share %' =
 			DIVIDE(
 			    CALCULATE([Transactions], KEEPFILTERS('Channel'[Channel] = "Chip")),
@@ -184,6 +198,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: c910379c-6bba-5163-8e2d-0e370278c39f
 
+	/// Online transactions as a share of all attempts in view, approved or not.
 	measure 'Online Share %' =
 			DIVIDE(
 			    CALCULATE([Transactions], KEEPFILTERS('Channel'[Channel] = "Online")),
@@ -192,6 +207,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: b87801c0-bb10-554f-bd9d-003bc42c6dc3
 
+	/// Card-not-present transactions as a share of all attempts in view, approved or not.
 	measure 'Card Not Present Share %' =
 			DIVIDE(
 			    CALCULATE([Transactions], KEEPFILTERS('Channel'[Presentment] = "Card not present")),
@@ -215,6 +231,7 @@ table Metrics
 		formatString: 0.00%
 		lineageTag: 7ce51faa-4c26-5110-acaf-dc139e74c2b8
 
+	/// Sum of the amounts on declined rows: the money the bank declined to move.
 	measure 'Declined Value' =
 			CALCULATE(
 			    SUM('Transactions'[Amount]),
@@ -239,6 +256,7 @@ table Metrics
 		formatString: \$#,0
 		lineageTag: 51d982f8-fa87-55ef-b536-5a7433a6dda3
 
+	/// Like-for-like spend (January to October) in the same period a year earlier. Blank in the first year.
 	measure 'Spend LFL PY' = CALCULATE([Spend LFL], DATEADD('Date'[Date], -1, YEAR))
 		formatString: \$#,0
 		lineageTag: 0d78ff69-bf0d-57d6-92ea-974670ab90c0
@@ -248,18 +266,22 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 2eb0dcf6-9c79-5415-adf0-829bd7c9ac68
 
+	/// Approved transactions in January to October only, the months every year in the file has.
 	measure 'Transactions LFL' = CALCULATE([Approved Transactions], KEEPFILTERS('Date'[In Like For Like Period] = "Yes"))
 		formatString: #,0
 		lineageTag: b35ecc9a-8a68-562f-849e-ef00bce7022f
 
+	/// Like-for-like approved transactions (January to October) in the same period a year earlier. Blank in the first year.
 	measure 'Transactions LFL PY' = CALCULATE([Transactions LFL], DATEADD('Date'[Date], -1, YEAR))
 		formatString: #,0
 		lineageTag: f69369b5-e708-59bd-8120-5783b88d61ca
 
+	/// Change in like-for-like approved transactions on the year before, ten months against the same ten months. Blank in the first year.
 	measure 'Transactions LFL YoY %' = DIVIDE([Transactions LFL] - [Transactions LFL PY], [Transactions LFL PY])
 		formatString: 0.0%
 		lineageTag: cb0e3610-88d8-5000-bea7-066d719ba5da
 
+	/// Spend in the twelve months ending on the last date in view.
 	measure 'Spend 12M' = CALCULATE([Spend], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH))
 		formatString: \$#,0
 		lineageTag: 186cbd4b-a96d-506b-a1d8-9a4f241c762a
@@ -278,10 +300,12 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 273d4e92-1542-55ae-bf41-00178eb9b01b
 
+	/// Rank of the merchant category by spend among the categories currently selected, 1 being the highest. Ties share a rank.
 	measure 'Category Rank' = RANKX(ALLSELECTED('Merchant Category'[Merchant Category]), [Spend], , DESC, Dense)
 		formatString: 0
 		lineageTag: b44fc6d9-8326-54ba-be65-37fd08cf65b1
 
+	/// Rank of the location by spend among the locations currently selected, 1 being the highest. Ties share a rank.
 	measure 'Location Rank' = RANKX(ALLSELECTED('Geography'[Location]), [Spend], , DESC, Dense)
 		formatString: 0
 		lineageTag: 092c6680-83ad-5aeb-9076-8ab08c3b7813
@@ -300,6 +324,7 @@ table Metrics
 			    )
 		lineageTag: b60d3784-25a8-57a6-930b-7a5ee9063f01
 
+	/// Date of the most recent transaction in view, approved or not.
 	measure 'Latest Transaction' = MAX('Transactions'[Date])
 		formatString: d mmm yyyy
 		lineageTag: a8495ffc-aaa2-5dfd-9369-675185840692

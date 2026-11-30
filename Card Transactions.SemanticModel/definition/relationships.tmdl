@@ -29,3 +29,7 @@ relationship 'Geography to Transactions'
 relationship 'Fraud to Transactions'
 	fromColumn: Transactions.'Fraud Key'
 	toColumn: 'Fraud Status'.'Fraud Key'
+
+relationship 'Model Dictionary to Model Code'
+	fromColumn: 'Model Code'.Item
+	toColumn: 'Model Dictionary'.Item

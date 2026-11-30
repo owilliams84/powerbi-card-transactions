@@ -21,6 +21,9 @@ import time
 import uuid
 from pathlib import Path
 
+import milestone_dictionary
+from dictionary_config import DICTIONARY
+
 import milestone_calendar
 from calendar_config import CALENDAR
 
@@ -683,6 +686,10 @@ def main() -> None:
     n_calendar = len(milestone_calendar.measures(CALENDAR))
     print(f"  + Calendar Metrics: {n_calendar} measures, "
           f"{len(milestone_calendar.date_columns(CALENDAR))} calculated date columns")
+
+    # The Metric definitions page: descriptions for every measure, three calculated tables
+    # over the model's own metadata, and the page's measure table. Last, so it sees it all.
+    milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
 
     n_cols = sum(len(s["columns"]) for s in TABLES.values())
     n_parts = sum(len(s.get("files", [1])) for s in TABLES.values())

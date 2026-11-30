@@ -196,6 +196,7 @@ table 'Calendar Metrics'
 	measure 'Cal Weekday Colour' = IF(SELECTEDVALUE('Date'[Cal Weekday No]) >= 6, "#7C8598", "#111F38")
 		lineageTag: 64f93b34-0ed7-554c-a431-ba758a253452
 
+	/// The month and year selected on the Calendar page, as text. Reads "All months" or "all years" where more than one is in view.
 	measure 'Cal Month Label' = SELECTEDVALUE('Date'[Cal Month], "All months") & " " & SELECTEDVALUE('Date'[Cal Year], "all years")
 		lineageTag: 814e1e97-2a05-582d-a97a-551e3bfba0e5
 
@@ -224,6 +225,7 @@ table 'Calendar Metrics'
 			    CALCULATE(COUNTROWS('Date'), REMOVEFILTERS('Date'), 'Date'[Cal Year] = Y) >= 365
 		lineageTag: 27816d6d-9892-5f25-a4f8-037101583527
 
+	/// SVG card for the Calendar page's Day view: spend in the selected month, the change on the same days a year earlier, approved transactions and average spend per active day. Says so where there is no prior year.
 	measure 'Card Cal Total Day' =
 			VAR Cur = [Spend]
 			VAR Prev = [Cal Value Month PY]
@@ -250,6 +252,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 8f0a4a30-2c15-5476-85f0-6712eba21e08
 
+	/// SVG card for the Calendar page's Month view: spend in the selected year, the change on the same span of the year before, approved transactions and average spend per active day. Ignores the month selection.
 	measure 'Card Cal Total Month' =
 			CALCULATE(
 			VAR Cur = [Spend]
@@ -277,6 +280,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 4cd1cba7-f1be-5e94-b14c-ece2b63fff89
 
+	/// SVG card for the Calendar page's Quarter and Year views: spend across every year, the number of years with spend, approved transactions and average spend per active day. Ignores the month and year selection.
 	measure 'Card Cal Total All' =
 			CALCULATE(
 			VAR Cur = [Spend]
@@ -297,6 +301,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 96430796-c8f2-5b88-908c-167f00ba1a2e
 
+	/// SVG card for the Calendar page's Day view: the day with the most spend and its date, average spend per active day, days with no spend, and that day's share of the month.
 	measure 'Card Cal Peak Day' =
 			VAR Pool = ADDCOLUMNS(VALUES('Date'[Date]), "@v", [Spend])
 			VAR Best = MAXX(Pool, [@v])
@@ -320,6 +325,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: e937bdde-6bd9-5489-ae39-de9375b772f6
 
+	/// SVG card for the Calendar page's Month view: the month with the most spend in the selected year, the average per month with spend, the smallest month, and the biggest month's share of the year.
 	measure 'Card Cal Peak Month' =
 			CALCULATE(
 			VAR Pool = FILTER(ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Month No], 'Date'[Cal Month], 'Date'[Cal Month Short]), "@v", [Spend]), [@v] > 0)
@@ -344,6 +350,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 1f03edeb-787e-5b6a-9f7d-dde2888ba161
 
+	/// SVG card for the Calendar page's Quarter view: the single quarter with the most spend, the average per quarter with spend, and the Q4 and Q1 shares of spend. The shares use whole years only.
 	measure 'Card Cal Peak Quarter' =
 			CALCULATE(
 			VAR Pool = FILTER(ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Quarter Key], 'Date'[Cal Quarter Label]), "@v", [Spend]), [@v] > 0)
@@ -371,6 +378,7 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: ad96807a-d920-507f-bd19-31850d6a3a30
 
+	/// SVG card for the Calendar page's Year view: the whole year with the most spend, the average per whole year, and the change in the latest and the second whole years on the year before each. Part years are left out.
 	measure 'Card Cal Peak Year' =
 			CALCULATE(
 			VAR AllYears = FILTER(ADDCOLUMNS(VALUES('Date'[Cal Year]), "@v", [Spend]), [@v] > 0)
@@ -403,12 +411,14 @@ table 'Calendar Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 329509e4-1d27-5f0d-8ac3-fce6ed50936e
 
+	/// Title of the calendar grid in the Day view: the selected month and year, its spend and its number of active days.
 	measure 'Title Cal Day' =
 			VAR Cur = [Spend]
 			RETURN
 			    [Cal Month Label] & ": " & SWITCH(TRUE(), Cur >= 1000000, "$" & FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, "$" & FORMAT(Cur / 1000, "0.0") & "k", Cur >= 1000, "$" & FORMAT(Cur / 1000, "0.00") & "k", "$" & FORMAT(Cur, "0")) & " in spend" & " across " & [Cal Active Days] & " active days" 
 		lineageTag: d184ad61-8464-5569-92df-f074d25e58c1
 
+	/// Title of the calendar grid in the Month view: the selected year, its spend and the month with the most spend. Ignores the month selection.
 	measure 'Title Cal Month' =
 			CALCULATE(
 			VAR Pool = ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Month No], 'Date'[Cal Month]), "@v", [Spend])
@@ -418,6 +428,7 @@ table 'Calendar Metrics'
 			    SELECTEDVALUE('Date'[Cal Year]) & ": " & SWITCH(TRUE(), Cur >= 1000000, "$" & FORMAT(Cur / 1000000, "0.00") & "M", Cur >= 10000, "$" & FORMAT(Cur / 1000, "0.0") & "k", Cur >= 1000, "$" & FORMAT(Cur / 1000, "0.00") & "k", "$" & FORMAT(Cur, "0")) & " in spend" & ", and " & MINX(FILTER(Pool, [@v] = Best), 'Date'[Cal Month]) & " was the biggest month" , REMOVEFILTERS('Date'[Cal Month]))
 		lineageTag: 9594c958-b235-5d2f-a461-c0c62f65ea00
 
+	/// Title of the calendar grid in the Quarter view: the quarter of the year (Q1 to Q4) with the largest share of spend across all years, and that share. Counts whole years only.
 	measure 'Title Cal Quarter' =
 			CALCULATE(
 			VAR WholeYears = FILTER(VALUES('Date'[Cal Year]), VAR Yr = 'Date'[Cal Year] RETURN CALCULATE(COUNTROWS('Date'), REMOVEFILTERS('Date'), 'Date'[Cal Year] = Yr) >= 365)
@@ -430,6 +441,7 @@ table 'Calendar Metrics'
 			        & IF(PartYears > 0, " (whole years only)", "") , REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
 		lineageTag: 1f075cbe-506a-5282-a48e-96e0d00f5095
 
+	/// Title of the calendar grid in the Year view: spend in the latest whole year and its change on the first whole year. Part years are left out.
 	measure 'Title Cal Year' =
 			CALCULATE(
 			VAR AllYears = FILTER(ADDCOLUMNS(VALUES('Date'[Cal Year]), "@v", [Spend]), [@v] > 0)
@@ -447,6 +459,7 @@ table 'Calendar Metrics'
 			        & IF(PartYears > 0, " (whole years only)", "") , REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
 		lineageTag: 540d361e-2781-5e9a-855f-9f382a7967f6
 
+	/// Title of the weekday bars on the Calendar page: the weekday with the highest average spend per active day in the period in view. Reads "Nothing in this period" where there is no spend.
 	measure 'Title Cal Weekday' =
 			VAR Pool = FILTER(ADDCOLUMNS(SUMMARIZE('Date', 'Date'[Cal Weekday No], 'Date'[Cal Day Name]), "@v", [Cal Avg per Active Day]), [@v] > 0)
 			VAR Best = MAXX(Pool, [@v])
@@ -454,6 +467,7 @@ table 'Calendar Metrics'
 			    IF(ISEMPTY(Pool), "Nothing in this period", MINX(FILTER(Pool, [@v] = Best), 'Date'[Cal Day Name]) & "s run highest per active day")
 		lineageTag: 095bd0d3-a542-5f44-87ae-9cde2b3f9ba7
 
+	/// Sentence under the Calendar page heading in the Day view: the month's spend and approved transactions, the change on the same month a year earlier where there is one, the biggest day and the days with no spend.
 	measure 'Standfirst Cal Day' =
 			VAR Cur = [Spend]
 			VAR Prev = [Cal Value Month PY]
@@ -471,6 +485,7 @@ table 'Calendar Metrics'
 			        & " days had no spend." 
 		lineageTag: 47ce3b91-95bd-54f6-a72a-ce8aabd5aafb
 
+	/// Sentence under the Calendar page heading in the Month view: the year's spend and approved transactions, the change on the year before where there is one, and the biggest month's share of the year.
 	measure 'Standfirst Cal Month' =
 			CALCULATE(
 			VAR Cur = [Spend]
@@ -485,6 +500,7 @@ table 'Calendar Metrics'
 			        & " of the year" & IF([Cal Year Is Whole], "", " to date") & ". Switch to Day to open a month." , REMOVEFILTERS('Date'[Cal Month]))
 		lineageTag: 71f31e4c-f555-574b-a52d-d7845f6c5e4f
 
+	/// Sentence under the Calendar page heading in the Quarter view: the first and last years with spend, total spend and approved transactions, and how to read the grid. Ignores the month and year selection.
 	measure 'Standfirst Cal Quarter' =
 			CALCULATE(
 			VAR Cur = [Spend]
@@ -494,6 +510,7 @@ table 'Calendar Metrics'
 			        & ". Read across a row for the shape of a year, down a column for the same quarter year on year." , REMOVEFILTERS('Date'[Cal Month], 'Date'[Cal Year]))
 		lineageTag: 7e6148a1-5ae8-57f0-b94a-90a9ba23a768
 
+	/// Sentence under the Calendar page heading in the Year view: the number of years with spend, total spend and approved transactions, and a prompt to switch view. Ignores the month and year selection.
 	measure 'Standfirst Cal Year' =
 			CALCULATE(
 			VAR Cur = [Spend]

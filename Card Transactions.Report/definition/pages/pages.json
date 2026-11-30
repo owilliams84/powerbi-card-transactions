@@ -6,7 +6,8 @@
     "pgFraud",
     "pgCustomers",
     "pgGeography",
-    "pgCalendar"
+    "pgCalendar",
+    "pgDefinitions"
   ],
   "activePageName": "pgOverview"
 }

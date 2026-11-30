@@ -1,0 +1,51 @@
+"""Descriptions for the measures that had none in the model.
+Read by the Metric definitions page.
+"""
+
+DESCRIPTIONS = {
+    # ---- Calendar Metrics
+    "Cal Month Label": "The month and year selected on the Calendar page, as text. Reads \"All months\" or \"all years\" where more than one is in view.",
+    "Card Cal Total Day": "SVG card for the Calendar page's Day view: spend in the selected month, the change on the same days a year earlier, approved transactions and average spend per active day. Says so where there is no prior year.",
+    "Card Cal Total Month": "SVG card for the Calendar page's Month view: spend in the selected year, the change on the same span of the year before, approved transactions and average spend per active day. Ignores the month selection.",
+    "Card Cal Total All": "SVG card for the Calendar page's Quarter and Year views: spend across every year, the number of years with spend, approved transactions and average spend per active day. Ignores the month and year selection.",
+    "Card Cal Peak Day": "SVG card for the Calendar page's Day view: the day with the most spend and its date, average spend per active day, days with no spend, and that day's share of the month.",
+    "Card Cal Peak Month": "SVG card for the Calendar page's Month view: the month with the most spend in the selected year, the average per month with spend, the smallest month, and the biggest month's share of the year.",
+    "Card Cal Peak Quarter": "SVG card for the Calendar page's Quarter view: the single quarter with the most spend, the average per quarter with spend, and the Q4 and Q1 shares of spend. The shares use whole years only.",
+    "Card Cal Peak Year": "SVG card for the Calendar page's Year view: the whole year with the most spend, the average per whole year, and the change in the latest and the second whole years on the year before each. Part years are left out.",
+    "Title Cal Day": "Title of the calendar grid in the Day view: the selected month and year, its spend and its number of active days.",
+    "Title Cal Month": "Title of the calendar grid in the Month view: the selected year, its spend and the month with the most spend. Ignores the month selection.",
+    "Title Cal Quarter": "Title of the calendar grid in the Quarter view: the quarter of the year (Q1 to Q4) with the largest share of spend across all years, and that share. Counts whole years only.",
+    "Title Cal Year": "Title of the calendar grid in the Year view: spend in the latest whole year and its change on the first whole year. Part years are left out.",
+    "Title Cal Weekday": "Title of the weekday bars on the Calendar page: the weekday with the highest average spend per active day in the period in view. Reads \"Nothing in this period\" where there is no spend.",
+    "Standfirst Cal Day": "Sentence under the Calendar page heading in the Day view: the month's spend and approved transactions, the change on the same month a year earlier where there is one, the biggest day and the days with no spend.",
+    "Standfirst Cal Month": "Sentence under the Calendar page heading in the Month view: the year's spend and approved transactions, the change on the year before where there is one, and the biggest month's share of the year.",
+    "Standfirst Cal Quarter": "Sentence under the Calendar page heading in the Quarter view: the first and last years with spend, total spend and approved transactions, and how to read the grid. Ignores the month and year selection.",
+    "Standfirst Cal Year": "Sentence under the Calendar page heading in the Year view: the number of years with spend, total spend and approved transactions, and a prompt to switch view. Ignores the month and year selection.",
+
+    # ---- Metrics
+    "Approved Transactions": "Attempts the bank approved. Includes refunds, which are approved rows with a negative amount.",
+    "Declined Transactions": "Attempts the bank did not approve.",
+    "Purchase Value": "Sum of the positive amounts on approved rows. Spend before refunds are netted off.",
+    "Refunds": "Count of approved rows with a negative amount.",
+    "Refund Value": "Sum of the negative amounts on approved rows, so the figure is itself negative.",
+    "Active Clients": "Clients with at least one attempt in the period, approved or not.",
+    "Transactions per Card": "Approved transactions divided by active cards. The card count includes cards whose only attempts were declined.",
+    "Spend per Card": "Spend divided by active cards. The card count includes cards whose only attempts were declined.",
+    "Spend per Client": "Spend divided by active clients. The client count includes clients whose only attempts were declined.",
+    "Fraud Transactions": "Rows labelled as fraud. Only labelled rows can count, so read it against Labelled Transactions and not against every attempt.",
+    "Fraud Value": "Sum of the amounts on rows labelled as fraud, approved or declined.",
+    "Cards Hit by Fraud": "Distinct cards with at least one row labelled as fraud in the period.",
+    "Average Fraud Transaction": "Fraud value divided by fraud transactions. Blank where there is no labelled fraud.",
+    "Chip Share %": "Chip transactions as a share of all attempts in view, approved or not.",
+    "Online Share %": "Online transactions as a share of all attempts in view, approved or not.",
+    "Card Not Present Share %": "Card-not-present transactions as a share of all attempts in view, approved or not.",
+    "Declined Value": "Sum of the amounts on declined rows: the money the bank declined to move.",
+    "Spend LFL PY": "Like-for-like spend (January to October) in the same period a year earlier. Blank in the first year.",
+    "Transactions LFL": "Approved transactions in January to October only, the months every year in the file has.",
+    "Transactions LFL PY": "Like-for-like approved transactions (January to October) in the same period a year earlier. Blank in the first year.",
+    "Transactions LFL YoY %": "Change in like-for-like approved transactions on the year before, ten months against the same ten months. Blank in the first year.",
+    "Spend 12M": "Spend in the twelve months ending on the last date in view.",
+    "Category Rank": "Rank of the merchant category by spend among the categories currently selected, 1 being the highest. Ties share a rank.",
+    "Location Rank": "Rank of the location by spend among the locations currently selected, 1 being the highest. Ties share a rank.",
+    "Latest Transaction": "Date of the most recent transaction in view, approved or not.",
+}
