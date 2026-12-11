@@ -1,0 +1,286 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vBlock1Guide",
+  "position": {
+    "x": 340,
+    "y": 140,
+    "z": 101,
+    "width": 340,
+    "height": 616,
+    "tabOrder": 101
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E7EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Filtering",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Each page from Overview to Geography has its own Year slicer, top right. It is not shared between pages.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The Figures for card beside it names the period in view.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Click a bar, point or row to filter the rest of the page; click it again to clear.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Some visuals keep a fixed filter: declines only, US states only or international only.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "On Calendar, Month and Year take one choice each. The page opens on October 2019.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Year-on-year figures compare January to October, as 2019 stops on 31 October.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

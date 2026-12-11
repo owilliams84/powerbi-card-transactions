@@ -329,6 +329,27 @@ table Metrics
 		formatString: d mmm yyyy
 		lineageTag: a8495ffc-aaa2-5dfd-9369-675185840692
 
+	/// Report helper: one line for the About page saying what the data covers - every attempt,
+	/// the first and last transaction dates and the size of the panel - read from the data with
+	/// every filter cleared, so it is right after every refresh.
+	measure 'About Data Coverage' =
+			VAR Attempts = CALCULATE(COUNTROWS('Transactions'), REMOVEFILTERS())
+			VAR First = CALCULATE(MIN('Transactions'[Date]), REMOVEFILTERS())
+			VAR Last = CALCULATE(MAX('Transactions'[Date]), REMOVEFILTERS())
+			VAR Clients = CALCULATE(COUNTROWS('Client'), REMOVEFILTERS())
+			VAR Cards = CALCULATE(COUNTROWS('Card'), REMOVEFILTERS())
+			RETURN
+			    IF(
+			        ISBLANK(Last),
+			        "No transactions loaded yet.",
+			        FORMAT(Attempts, "#,0") & " attempts from " & FORMAT(First, "d mmm yyyy")
+			            & " to " & FORMAT(Last, "d mmm yyyy")
+			            & " · " & FORMAT(Clients, "#,0") & " cardholders, " & FORMAT(Cards, "#,0") & " cards"
+			    )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 53de7748-17c9-562d-a91d-3f7898c81843
+
 	column Column
 		dataType: string
 		isHidden
