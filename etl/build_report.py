@@ -232,11 +232,15 @@ def no_labels() -> list:
     return [{"properties": {"show": lit(False)}}]
 
 
-def data_labels(size: float = 8.5, units: str = "1", colour_hex: str = BODY) -> list:
-    return [{"properties": {
+def data_labels(size: float = 8.5, units: str = "1", colour_hex: str = BODY,
+                position: str | None = None) -> list:
+    props = {
         "show": lit(True), "fontSize": lit(size), "color": colour(colour_hex),
         "labelDisplayUnits": lit(units),
-    }}]
+    }
+    if position:    # on Auto the longest bar's label moves inside it, dark text on a black bar
+        props["labelPosition"] = lit(position)
+    return [{"properties": props}]
 
 
 def series_colour(mapping: dict[str, str]) -> list:
@@ -544,7 +548,7 @@ def page_overview() -> tuple[dict, list[dict]]:
         },
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
-            "labels": data_labels(units="1000"),
+            "labels": data_labels(units="1000", position="OutsideEnd"),
             "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by category group",
@@ -837,7 +841,7 @@ def page_customers() -> tuple[dict, list[dict]]:
         },
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
-            "labels": data_labels(units="1000"),
+            "labels": data_labels(units="1000", position="OutsideEnd"),
             "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by credit score band"),
@@ -856,8 +860,8 @@ def page_customers() -> tuple[dict, list[dict]]:
         },
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
-            "labels": data_labels(units="1000"),
-            "dataPoint": series_colour({"Metrics.Spend": ACCENT}),
+            "labels": data_labels(units="1000", position="OutsideEnd"),
+            "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by household income band"),
     ))
