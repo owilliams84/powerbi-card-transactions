@@ -26,7 +26,7 @@ BAND = (0, 0, 0)
 PAPER = (0xF5, 0xF5, 0xF7)
 BAND_H = 60  # canvas pixels
 PAGES = {"pgOverview": "overview", "pgChannels": "channels", "pgFraud": "fraud",
-         "pgCustomers": "customers", "pgGeography": "geography",
+         "pgCustomers": "customers", "pgGeography": "geography", "pgDefinitions": "definitions",
          # The calendar's four views are four builds (CAL_START_VIEW), one capture each.
          "pgCalendar_Day": "calendar", "pgCalendar_Month": "calendar-month",
          "pgCalendar_Quarter": "calendar-quarter", "pgCalendar_Year": "calendar-year"}
