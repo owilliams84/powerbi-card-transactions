@@ -468,7 +468,9 @@ LOCTYPE_COLOURS = {"US state": INK_FILL, "Online": ACCENT, "International": SLAT
 FRAUD_COLOURS = {"Confirmed fraud": BAD, "Confirmed not fraud": INK_FILL, "Not labelled": LIGHT}
 
 SL_Y, SL_H = 74, 84
-SL1_X, SL2_X, SL_W = 1076, 1246, 170
+# The period card is the wider of the pair: 'Aug 2018 to Aug 2023' needs about 160px of text
+# and the card's own padding takes 70 more.
+SL1_X, SL1_W, SL2_X, SL2_W = 1064, 112, 1176, 240
 
 
 # --------------------------------------------------------------------------------------------
@@ -486,8 +488,8 @@ def page_overview() -> tuple[dict, list[dict]]:
         "declines too. Every figure follows the year slicer.",
         "01 / OVERVIEW",
     )
-    v.append(slicer("vYearOvr", SL1_X, SL_Y, SL_W, SL_H, 400, "Date", "Year", "YEAR"))
-    v.append(kpi_card("vPeriodOvr", SL2_X, SL_Y, SL_W, SL_H, 410,
+    v.append(slicer("vYearOvr", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
+    v.append(kpi_card("vPeriodOvr", SL2_X, SL_Y, SL2_W, SL_H, 410,
                       [m("Report Period", "Figures for")], value_size=11.0))
 
     v.append(kpi_card("vKpiOvr", 24, 176, 1392, 92, 500, [
@@ -605,8 +607,8 @@ def page_channels() -> tuple[dict, list[dict]]:
         "it - the note below the chart says what it is.",
         "02 / CHANNELS",
     )
-    v.append(slicer("vYearChn", SL1_X, SL_Y, SL_W, SL_H, 400, "Date", "Year", "YEAR"))
-    v.append(kpi_card("vPeriodChn", SL2_X, SL_Y, SL_W, SL_H, 410,
+    v.append(slicer("vYearChn", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
+    v.append(kpi_card("vPeriodChn", SL2_X, SL_Y, SL2_W, SL_H, 410,
                       [m("Report Period", "Figures for")], value_size=11.0))
 
     v.append(kpi_card("vKpiChn", 24, 176, 1392, 92, 500, [
@@ -702,8 +704,8 @@ def page_fraud() -> tuple[dict, list[dict]]:
         "gap is visible rather than assumed away.",
         "03 / FRAUD",
     )
-    v.append(slicer("vYearFra", SL1_X, SL_Y, SL_W, SL_H, 400, "Date", "Year", "YEAR"))
-    v.append(kpi_card("vPeriodFra", SL2_X, SL_Y, SL_W, SL_H, 410,
+    v.append(slicer("vYearFra", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
+    v.append(kpi_card("vPeriodFra", SL2_X, SL_Y, SL2_W, SL_H, 410,
                       [m("Report Period", "Figures for")], value_size=11.0))
 
     v.append(kpi_card("vKpiFra", 24, 176, 1392, 92, 500, [
@@ -816,8 +818,8 @@ def page_customers() -> tuple[dict, list[dict]]:
         "person now, not the person who made a 2010 transaction.",
         "04 / CUSTOMERS",
     )
-    v.append(slicer("vYearCus", SL1_X, SL_Y, SL_W, SL_H, 400, "Date", "Year", "YEAR"))
-    v.append(kpi_card("vPeriodCus", SL2_X, SL_Y, SL_W, SL_H, 410,
+    v.append(slicer("vYearCus", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
+    v.append(kpi_card("vPeriodCus", SL2_X, SL_Y, SL2_W, SL_H, 410,
                       [m("Report Period", "Figures for")], value_size=11.0))
 
     v.append(kpi_card("vKpiCus", 24, 176, 1392, 92, 500, [
@@ -915,8 +917,8 @@ def page_geography() -> tuple[dict, list[dict]]:
         "are separated here before anything is drawn.",
         "05 / GEOGRAPHY",
     )
-    v.append(slicer("vYearGeo", SL1_X, SL_Y, SL_W, SL_H, 400, "Date", "Year", "YEAR"))
-    v.append(kpi_card("vPeriodGeo", SL2_X, SL_Y, SL_W, SL_H, 410,
+    v.append(slicer("vYearGeo", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
+    v.append(kpi_card("vPeriodGeo", SL2_X, SL_Y, SL2_W, SL_H, 410,
                       [m("Report Period", "Figures for")], value_size=11.0))
 
     v.append(kpi_card("vKpiGeo", 24, 176, 1392, 92, 500, [

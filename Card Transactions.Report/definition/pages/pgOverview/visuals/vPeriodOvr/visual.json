@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vPeriodOvr",
   "position": {
-    "x": 1246,
+    "x": 1176,
     "y": 74,
     "z": 410,
-    "width": 170,
+    "width": 240,
     "height": 84,
     "tabOrder": 410
   },
