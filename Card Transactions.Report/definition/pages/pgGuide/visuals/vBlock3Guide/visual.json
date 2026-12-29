@@ -174,7 +174,7 @@
                     }
                   },
                   {
-                    "value": "Channels: chip navy, swipe light grey, online gold.",
+                    "value": "Channels: chip black, swipe light grey, online orange.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
@@ -193,7 +193,7 @@
                     }
                   },
                   {
-                    "value": "Card present navy, card not present gold.",
+                    "value": "Card present black, card not present orange.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
@@ -212,7 +212,7 @@
                     }
                   },
                   {
-                    "value": "Card type: debit navy, credit gold, prepaid slate.",
+                    "value": "Card type: debit black, credit orange, prepaid slate.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
@@ -231,7 +231,7 @@
                     }
                   },
                   {
-                    "value": "Location type: US state navy, online gold, international slate, not recorded light grey.",
+                    "value": "Location type: US state black, online orange, international slate, not recorded light grey.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
@@ -288,7 +288,7 @@
                     }
                   },
                   {
-                    "value": "The gold bar on a headline card is decoration, not status.",
+                    "value": "The orange bar on a headline card is decoration, not status.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

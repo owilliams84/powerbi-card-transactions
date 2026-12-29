@@ -1141,13 +1141,13 @@ REPORT_INFO = rh.ReportInfo(
         "Year-on-year figures compare January to October, as 2019 stops on 31 October.",
     ],
     colour_notes=[
-        "Channels: chip navy, swipe light grey, online gold.",
-        "Card present navy, card not present gold.",
-        "Card type: debit navy, credit gold, prepaid slate.",
-        "Location type: US state navy, online gold, international slate, not recorded light grey.",
+        "Channels: chip black, swipe light grey, online orange.",
+        "Card present black, card not present orange.",
+        "Card type: debit black, credit orange, prepaid slate.",
+        "Location type: US state black, online orange, international slate, not recorded light grey.",
         "Calendar shade ranks each cell against the others shown, in five bands, light to dark. A dash means no spend.",
         "Weekday bars: weekends in slate.",
-        "The gold bar on a headline card is decoration, not status.",
+        "The orange bar on a headline card is decoration, not status.",
     ],
 )
 
