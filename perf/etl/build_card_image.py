@@ -20,14 +20,16 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "perf" / "web" / "model-performance.json"
 
 W, H = 2560, 1600
-INK = (10, 9, 23)
-PAPER = (244, 246, 250)
+INK = (0, 0, 0)
+PAPER = (245, 245, 247)
 CARD = (255, 255, 255)
-RULE = (227, 231, 239)
-BODY = (74, 87, 104)
-MUTED = (102, 114, 132)
-GOLD = (201, 162, 39)
-NAVY = (17, 31, 56)
+RULE = (229, 229, 234)
+BODY = (58, 58, 60)
+MUTED = (99, 99, 102)
+ACCENT = (255, 106, 0)
+ACCENT_TEXT = (194, 65, 12)   # accent-coloured text on a light ground
+WORDMARK = (153, 154, 161)
+INK_FILL = (0, 0, 0)
 MB = 1048576
 
 FONTS = Path("C:/Windows/Fonts")
@@ -62,8 +64,8 @@ def main() -> None:
     dr.rectangle([0, 0, W, 150], fill=INK)
     dr.text((64, 52), "Milestone ", font=f_band, fill=CARD)
     w = dr.textlength("Milestone ", font=f_band)
-    dr.text((64 + w, 52), "BI", font=f_band, fill=GOLD)
-    dr.text((W - 64, 58), "MODEL PERFORMANCE", font=font("consolab.ttf", 30), fill=GOLD,
+    dr.text((64 + w, 52), "BI", font=f_band, fill=WORDMARK)
+    dr.text((W - 64, 58), "MODEL PERFORMANCE", font=font("consolab.ttf", 30), fill=ACCENT,
             anchor="ra")
 
     dr.text((64, 210), "The same data, modelled twice", font=f_h1, fill=INK)
@@ -90,7 +92,7 @@ def main() -> None:
     dr.rectangle([64, y0, W - 64, y0 + kh], fill=CARD, outline=RULE, width=2)
     for i, (value, label) in enumerate(kpis):
         x = 64 + i * kw
-        dr.rectangle([x + 28, y0 + 34, x + 34, y0 + kh - 34], fill=GOLD)
+        dr.rectangle([x + 28, y0 + 34, x + 34, y0 + kh - 34], fill=ACCENT)
         dr.text((x + 62, y0 + 44), value, font=f_kpi, fill=INK)
         dr.text((x + 62, y0 + 160), label, font=f_kpi_lab, fill=MUTED)
 
@@ -110,7 +112,7 @@ def main() -> None:
     band = (cx1 - cx0 - 160) / len(groups)
     for i, (label, key) in enumerate(groups):
         gx = cx0 + 80 + band * i
-        for j, (model, colour) in enumerate((("star", NAVY), ("naive", GOLD))):
+        for j, (model, colour) in enumerate((("star", INK_FILL), ("naive", ACCENT))):
             v = d[model][key]
             h = (base - top) * (v / peak)
             bw = band * 0.24
@@ -122,10 +124,10 @@ def main() -> None:
         ratio = d["naive"][key] / d["star"][key]
         dr.text((gx + band / 2, base + 66),
                 f"{ratio:.0f}x" if ratio >= 10 else f"{ratio:.1f}x",
-                font=font("segoeuib.ttf", 34), fill=GOLD if ratio > 2 else MUTED, anchor="ma")
+                font=font("segoeuib.ttf", 34), fill=ACCENT_TEXT if ratio > 2 else MUTED, anchor="ma")
     dr.line([cx0 + 80, base, cx1 - 80, base], fill=RULE, width=3)
 
-    for j, (name, colour) in enumerate((("Star schema", NAVY), ("One flat table", GOLD))):
+    for j, (name, colour) in enumerate((("Star schema", INK_FILL), ("One flat table", ACCENT))):
         lx = cx1 - 700 + j * 360
         dr.rectangle([lx, cy0 + 44, lx + 26, cy0 + 70], fill=colour)
         dr.text((lx + 40, cy0 + 42), name, font=f_axis, fill=BODY)
@@ -137,7 +139,7 @@ def main() -> None:
             f"{abs(wrong):.1f}%.",
             font=font("segoeuib.ttf", 40), fill=CARD)
     dr.text((110, 1526), f"It fell {abs(right):.1f}%.",
-            font=font("segoeui.ttf", 36), fill=GOLD)
+            font=font("segoeui.ttf", 36), fill=ACCENT)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

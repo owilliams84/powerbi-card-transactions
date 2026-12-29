@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "02  ",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -154,7 +154,7 @@
                     "value": "CHANNELS",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   }
@@ -177,7 +177,7 @@
                     "value": "Chip, swipe or online, and why were attempts declined?",
                     "textStyle": {
                       "fontSize": "11.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -200,7 +200,7 @@
                     "value": "For: ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   },
@@ -208,7 +208,7 @@
                     "value": "Anyone looking at channels or declines",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284"
+                      "color": "#636366"
                     }
                   }
                 ]

@@ -110,7 +110,7 @@
                     "value": "The source keeps US states and foreign countries in one column - 199 values, 147 of them country names, and 'Georgia' the country sitting next to 'GA' the state. They are separated here before anything is drawn.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
