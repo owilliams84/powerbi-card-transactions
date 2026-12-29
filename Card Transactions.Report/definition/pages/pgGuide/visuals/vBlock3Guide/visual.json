@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "What the colours mean",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,15 +169,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Channels: chip navy, swipe light grey, online gold.",
+                    "value": "Channels: chip black, swipe light grey, online orange.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,15 +188,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Card present navy, card not present gold.",
+                    "value": "Card present black, card not present orange.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,15 +207,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Card type: debit navy, credit gold, prepaid slate.",
+                    "value": "Card type: debit black, credit orange, prepaid slate.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,15 +226,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Location type: US state navy, online gold, international slate, not recorded light grey.",
+                    "value": "Location type: US state black, online orange, international slate, not recorded light grey.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,7 +245,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -253,7 +253,7 @@
                     "value": "Calendar shade ranks each cell against the others shown, in five bands, light to dark. A dash means no spend.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -264,7 +264,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -272,7 +272,7 @@
                     "value": "Weekday bars: weekends in slate.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -283,15 +283,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "The gold bar on a headline card is decoration, not status.",
+                    "value": "The orange bar on a headline card is decoration, not status.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "That is not an EMV migration",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -158,7 +158,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -169,7 +169,7 @@
                     "value": "Chip does not phase in here. It is 0.0% of transactions in December 2014, 68% in January 2015, and then flat within a point of that for the next five years.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -180,7 +180,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -191,7 +191,7 @@
                     "value": "The real US liability shift was October 2015 and took years to work through the estate. A switch that clean is a property of how this file was generated, not of anything a bank did.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -202,7 +202,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -213,7 +213,7 @@
                     "value": "The data is internally consistent - every chip transaction comes from a card the file marks as chip-enabled - so the flag is not random. It is just not a timeline.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -224,7 +224,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -235,7 +235,7 @@
                     "value": "Which is why this page reports the channel mix and stops short of calling it adoption.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

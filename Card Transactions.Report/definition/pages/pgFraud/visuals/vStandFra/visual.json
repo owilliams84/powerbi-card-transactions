@@ -110,7 +110,7 @@
                     "value": "The source adjudicated 67% of transactions and left the rest unlabelled. Every rate here divides by the adjudicated rows only; the naive figure is shown beside it so the gap is visible rather than assumed away.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

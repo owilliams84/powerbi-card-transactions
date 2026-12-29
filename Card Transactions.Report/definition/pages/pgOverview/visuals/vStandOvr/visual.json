@@ -110,7 +110,7 @@
                     "value": "A 160-cardholder panel from a US card issuer's book: 1,682,640 attempts on 640 cards over ten years. Spend counts approved transactions only - Amount is populated on declines too. Every figure follows the year slicer.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

@@ -37,12 +37,12 @@ from pathlib import Path
 
 import milestone_icons
 import milestone_pbir as mb
-from milestone_pbir import (BAD, BODY, CARD, GOLD, GOOD, INK, MUTED, NAVY, PAPER, RULE, SLATE,
+from milestone_pbir import (BAD, BODY, CARD, ACCENT, GOOD, INK, MUTED, INK_FILL, PAPER, RULE, SLATE,
                             colour, column, lit, obj)
 
 VERSION = "1.0.0"
 
-BANDS = ["#E6E9F1", "#BCC1D2", "#7C8598", "#3E4A66", "#111F38"]   # quiet -> busy; never green/red
+BANDS = ["#E5E5EA", "#C7C7CC", "#636366", "#3A3A3C", "#000000"]   # quiet -> busy; never green/red
 DARK_FROM = 3                                                      # bands from here take white text
 VIEWS = ["Day", "Month", "Quarter", "Year"]
 CELL = {"Day": (112, 88), "Month": (266, 138), "Quarter": (196, 138), "Year": (196, 230)}
@@ -79,7 +79,7 @@ class Config:
     higher_is_better: bool = True    # False paints a rise red: incidents, late orders
     masthead: bool = True            # False: a plain title, for a report without the brand band
     # Token overrides for a report that is not in the Milestone palette, e.g.
-    # {"PAPER": "#F7F6F3", "NAVY": "#45617C", "BANDS": [...five hex, low to high...]}
+    # {"PAPER": "#F7F6F3", "INK_FILL": "#45617C", "BANDS": [...five hex, low to high...]}
     skin: dict = field(default_factory=dict)
 
     # ---- names ----------------------------------------------------------------------------------
@@ -206,7 +206,7 @@ def _card(label: str, value: str, note: str, rows: list[tuple[str, str]], icon: 
     ys = [111, 128, 145] if len(rows) == 3 else [114, 134]
     body = [
         f'"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'{CARD_W}\' height=\'{CARD_H}\' viewBox=\'0 0 {CARD_W} {CARD_H}\' font-family=\'Segoe UI, sans-serif\'>"',
-        f'& "<rect x=\'0.5\' y=\'0.5\' width=\'{CARD_W - 1}\' height=\'{CARD_H - 1}\' rx=\'4\' fill=\'#FFFFFF\' stroke=\'{RULE}\'/><rect width=\'3\' height=\'{CARD_H}\' fill=\'{GOLD}\'/>"',
+        f'& "<rect x=\'0.5\' y=\'0.5\' width=\'{CARD_W - 1}\' height=\'{CARD_H - 1}\' rx=\'4\' fill=\'#FFFFFF\' stroke=\'{RULE}\'/><rect width=\'3\' height=\'{CARD_H}\' fill=\'{ACCENT}\'/>"',
         f'& "<text x=\'16\' y=\'24\' font-size=\'11\' font-weight=\'700\' fill=\'{MUTED}\' letter-spacing=\'0.4\'>" & {label} & "</text>"',
         *([f'& "<g transform=\'translate(16 33) scale(0.625)\'>{milestone_icons.markup(icon)}</g>"'] if icon else []),
         f'& "<text x=\'{value_x}\' y=\'58\' font-size=\'28\' font-weight=\'700\' fill=\'{INK}\'>" & {value} & "</text>"',
@@ -284,7 +284,7 @@ def measures(cfg: Config) -> list[dict]:
         mb.measure("Cal Avg per Active Day", f"DIVIDE({V}, [Cal Active Days])", r"\$#,0" if cfg.money else "#,0.0",
                    f"{cfg.value_noun.capitalize()} divided by the days that had any."),
         mb.measure("Cal Weekday Colour",
-                   f'IF(SELECTEDVALUE({cfg.col("Cal Weekday No")}) >= 6, "{SLATE}", "{NAVY}")', None,
+                   f'IF(SELECTEDVALUE({cfg.col("Cal Weekday No")}) >= 6, "{SLATE}", "{INK_FILL}")', None,
                    "Weekends in slate on the weekday bars."),
         mb.measure("Cal Month Label",
                    f'SELECTEDVALUE({month}, "All months") & " " & SELECTEDVALUE({year}, "all years")'),

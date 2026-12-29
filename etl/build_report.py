@@ -39,19 +39,20 @@ CANVAS_W, CANVAS_H = 1440, 900
 # --------------------------------------------------------------------------------------------
 # Palette: milestonebi.com's own tokens.
 # --------------------------------------------------------------------------------------------
-PAPER = "#F4F6FA"
+PAPER = "#F5F5F7"
 CARD = "#FFFFFF"
-RULE = "#E3E7EF"
-INK = "#0A0917"
-BODY = "#4A5768"
-MUTED = "#667284"
-GOLD = "#C9A227"
-GOLD_TEXT = "#8A6D14"
-NAVY = "#111F38"
-SLATE = "#7C8598"
-LIGHT = "#BCC1D2"
+RULE = "#E5E5EA"
+INK = "#000000"
+BODY = "#3A3A3C"
+MUTED = "#636366"
+ACCENT = "#FF6A00"
+ACCENT_TEXT = "#C2410C"
+INK_FILL = "#000000"
+SLATE = "#8E8E93"
+LIGHT = "#C7C7CC"
 GOOD = "#1E7A4C"
 BAD = "#B3261E"
+WORDMARK = "#999AA1"   # the "BI" in the wordmark; the logo's dot is the only gold left
 
 THEME_NAME = "MilestoneTheme.json"
 MARK_NAME = "MilestoneMark.svg"
@@ -231,11 +232,15 @@ def no_labels() -> list:
     return [{"properties": {"show": lit(False)}}]
 
 
-def data_labels(size: float = 8.5, units: str = "1", colour_hex: str = BODY) -> list:
-    return [{"properties": {
+def data_labels(size: float = 8.5, units: str = "1", colour_hex: str = BODY,
+                position: str | None = None) -> list:
+    props = {
         "show": lit(True), "fontSize": lit(size), "color": colour(colour_hex),
         "labelDisplayUnits": lit(units),
-    }}]
+    }
+    if position:    # on Auto the longest bar's label moves inside it, dark text on a black bar
+        props["labelPosition"] = lit(position)
+    return [{"properties": props}]
 
 
 def series_colour(mapping: dict[str, str]) -> list:
@@ -332,7 +337,7 @@ def kpi_card(name: str, x: int, y: int, w: int, h: int, z: int, measures: list[d
                 "horizontalAlignment": lit("Left"),
             }, "selector": {"id": "default"}}],
             "accentBar": [{"properties": {
-                "show": lit(True), "color": colour(GOLD), "width": lit(3),
+                "show": lit(True), "color": colour(ACCENT), "width": lit(3),
             }, "selector": {"id": "default"}}],
         },
         filters=filters,
@@ -421,13 +426,13 @@ def masthead(slug: str, title: str, standfirst: str, ref: str) -> list[dict]:
         textbox(f"vBand{slug}", 0, 0, CANVAS_W, 60, 50, [
             [{"text": "", "size": 6, "color": INK}],
         ], background=INK),
-        image(f"vMark{slug}", 24, 12, 44, 38, 60, MARK_NAME),
-        textbox(f"vWordmark{slug}", 76, 15, 260, 32, 70, [
+        image(f"vMark{slug}", 24, 15, 60, 30, 60, MARK_NAME),
+        textbox(f"vWordmark{slug}", 84, 15, 260, 32, 70, [
             [{"text": "Milestone ", "size": 15, "color": CARD, "bold": True},
-             {"text": "BI", "size": 15, "color": GOLD, "bold": True}],
+             {"text": "BI", "size": 15, "color": WORDMARK, "bold": True}],
         ]),
         textbox(f"vRef{slug}", 1016, 22, 400, 22, 80, [
-            [{"text": ref, "size": 8, "color": GOLD, "bold": True, "family": "Consolas",
+            [{"text": ref, "size": 8, "color": ACCENT, "bold": True, "family": "Consolas",
               "spacing": "2px", "align": "right"}],
         ]),
         textbox(f"vTitle{slug}", 24, 74, 900, 40, 90, [
@@ -454,13 +459,13 @@ def page(name: str, display: str) -> dict:
     }
 
 
-CHANNEL_COLOURS = {"Swipe": LIGHT, "Chip": NAVY, "Online": GOLD}
-PRESENTMENT_COLOURS = {"Card present": NAVY, "Card not present": GOLD}
-BRAND_COLOURS = {"Mastercard": NAVY, "Visa": GOLD, "Amex": SLATE, "Discover": LIGHT}
-TYPE_COLOURS = {"Debit": NAVY, "Credit": GOLD, "Debit (Prepaid)": SLATE}
-LOCTYPE_COLOURS = {"US state": NAVY, "Online": GOLD, "International": SLATE,
+CHANNEL_COLOURS = {"Swipe": LIGHT, "Chip": INK_FILL, "Online": ACCENT}
+PRESENTMENT_COLOURS = {"Card present": INK_FILL, "Card not present": ACCENT}
+BRAND_COLOURS = {"Mastercard": INK_FILL, "Visa": ACCENT, "Amex": SLATE, "Discover": LIGHT}
+TYPE_COLOURS = {"Debit": INK_FILL, "Credit": ACCENT, "Debit (Prepaid)": SLATE}
+LOCTYPE_COLOURS = {"US state": INK_FILL, "Online": ACCENT, "International": SLATE,
                    "Not recorded": LIGHT}
-FRAUD_COLOURS = {"Confirmed fraud": BAD, "Confirmed not fraud": NAVY, "Not labelled": LIGHT}
+FRAUD_COLOURS = {"Confirmed fraud": BAD, "Confirmed not fraud": INK_FILL, "Not labelled": LIGHT}
 
 SL_Y, SL_H = 74, 84
 SL1_X, SL2_X, SL_W = 1076, 1246, 170
@@ -508,7 +513,7 @@ def page_overview() -> tuple[dict, list[dict]]:
             "lineStyles": [{"properties": {
                 "strokeWidth": lit(2), "lineStyle": lit("solid"), "showMarker": lit(False),
             }}],
-            "dataPoint": series_colour({"Metrics.Spend": NAVY}),
+            "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by month, 2010 to 2019",
                          "A fixed panel of 160 cardholders, so this is spending behaviour "
@@ -543,8 +548,8 @@ def page_overview() -> tuple[dict, list[dict]]:
         },
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
-            "labels": data_labels(units="1000"),
-            "dataPoint": series_colour({"Metrics.Spend": NAVY}),
+            "labels": data_labels(units="1000", position="OutsideEnd"),
+            "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by category group",
                          "Retail leads on value; groceries and fuel lead on volume and sit well down this list"),
@@ -581,7 +586,7 @@ def page_overview() -> tuple[dict, list[dict]]:
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
             "labels": no_labels(),
-            "dataPoint": series_colour({"Metrics.Approved Transactions": NAVY}),
+            "dataPoint": series_colour({"Metrics.Approved Transactions": INK_FILL}),
         },
         container=chrome("Approved transactions by hour of day",
                          "58% falls between 9am and 6pm; 11am is the peak"),
@@ -662,7 +667,7 @@ def page_channels() -> tuple[dict, list[dict]]:
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
             "labels": data_labels(),
-            "dataPoint": series_colour({"Metrics.Declined Transactions": NAVY}),
+            "dataPoint": series_colour({"Metrics.Declined Transactions": INK_FILL}),
         },
         container=chrome("Why a transaction was declined",
                          "Insufficient balance leads; the technical glitches are the only "
@@ -743,7 +748,7 @@ def page_fraud() -> tuple[dict, list[dict]]:
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
             "labels": data_labels(),
-            "dataPoint": series_colour({"Metrics.Fraud Rate per 10k": NAVY}),
+            "dataPoint": series_colour({"Metrics.Fraud Rate per 10k": INK_FILL}),
         },
         container=chrome("Fraud rate by year",
                          "The swings are large because the case count is small - read the "
@@ -763,7 +768,7 @@ def page_fraud() -> tuple[dict, list[dict]]:
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
             "labels": data_labels(),
-            "dataPoint": series_colour({"Metrics.Fraud Rate per 10k": NAVY}),
+            "dataPoint": series_colour({"Metrics.Fraud Rate per 10k": INK_FILL}),
         },
         container=chrome("Fraud rate by category group",
                          "Electronics, digital goods and jewellery: 227 per 10,000, fourteen times the book. Fraud buys what resells"),
@@ -836,8 +841,8 @@ def page_customers() -> tuple[dict, list[dict]]:
         },
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
-            "labels": data_labels(units="1000"),
-            "dataPoint": series_colour({"Metrics.Spend": NAVY}),
+            "labels": data_labels(units="1000", position="OutsideEnd"),
+            "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by credit score band"),
     ))
@@ -855,8 +860,8 @@ def page_customers() -> tuple[dict, list[dict]]:
         },
         objects={
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(False),
-            "labels": data_labels(units="1000"),
-            "dataPoint": series_colour({"Metrics.Spend": GOLD}),
+            "labels": data_labels(units="1000", position="OutsideEnd"),
+            "dataPoint": series_colour({"Metrics.Spend": INK_FILL}),
         },
         container=chrome("Spend by household income band"),
     ))
@@ -1003,7 +1008,7 @@ def theme() -> dict:
     return {
         # Desktop caches themes by name, and the name must match the filename exactly.
         "name": THEME_NAME,
-        "dataColors": [NAVY, GOLD, SLATE, LIGHT, GOOD, BAD, GOLD_TEXT, MUTED],
+        "dataColors": [INK_FILL, ACCENT, SLATE, LIGHT, GOOD, BAD, ACCENT_TEXT, MUTED],
         "background": PAPER,
         "foreground": BODY,
         "tableAccent": INK,
@@ -1140,13 +1145,13 @@ REPORT_INFO = rh.ReportInfo(
         "Year-on-year figures compare January to October, as 2019 stops on 31 October.",
     ],
     colour_notes=[
-        "Channels: chip navy, swipe light grey, online gold.",
-        "Card present navy, card not present gold.",
-        "Card type: debit navy, credit gold, prepaid slate.",
-        "Location type: US state navy, online gold, international slate, not recorded light grey.",
+        "Channels: chip black, swipe light grey, online orange.",
+        "Card present black, card not present orange.",
+        "Card type: debit black, credit orange, prepaid slate.",
+        "Location type: US state black, online orange, international slate, not recorded light grey.",
         "Calendar shade ranks each cell against the others shown, in five bands, light to dark. A dash means no spend.",
         "Weekday bars: weekends in slate.",
-        "The gold bar on a headline card is decoration, not status.",
+        "The orange bar on a headline card is decoration, not status.",
     ],
 )
 
