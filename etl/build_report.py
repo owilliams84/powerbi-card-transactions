@@ -19,11 +19,13 @@ import sys
 import time
 from pathlib import Path
 
+import channel_motion
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
 import milestone_icons
 import milestone_calendar
+import milestone_html
 import milestone_pbir
 import report_help as rh
 from calendar_config import CALENDAR
@@ -602,9 +604,9 @@ def page_channels() -> tuple[dict, list[dict]]:
     v += masthead(
         "Chn",
         "Chip, swipe and online",
-        "How the card was presented, and what the bank did with the attempt. The channel "
-        "series carries a discontinuity worth knowing about before anyone reads a trend into "
-        "it - the note below the chart says what it is.",
+        "How the card was presented, and what the bank did with the attempt. The mix "
+        "changes all at once in January 2015: read the note beside the chart before taking it "
+        "for a trend.",
         "02 / CHANNELS",
     )
     v.append(slicer("vYearChn", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
@@ -619,33 +621,13 @@ def page_channels() -> tuple[dict, list[dict]]:
         m("Technical Decline Rate %", "Technical declines"),
     ], icons=["chip", "globe", "laptop", "cancel", "sliders"]))
 
-    v.append(visual(
-        "vChannelMonth", "lineChart", 24, 284, 900, 300, 600,
-        query={
-            "queryState": {
-                "Category": {"projections": [column("Date", "Month Start", "Month")]},
-                "Series": {"projections": [column("Channel", "Channel", active=False)]},
-                "Y": {"projections": [m("Channel Share %")]},
-            },
-            "sortDefinition": sort_by(column("Date", "Month Start"), "Ascending"),
-        },
-        objects={
-            "categoryAxis": axis(), "valueAxis": axis(gridlines=True), "legend": legend(),
-            "labels": no_labels(),
-            "lineStyles": [{"properties": {
-                "strokeWidth": lit(2), "lineStyle": lit("solid"), "showMarker": lit(False),
-            }}],
-            "dataPoint": value_colours("Channel", "Channel", CHANNEL_COLOURS),
-        },
-        container=chrome("Share of transactions by channel, month by month",
-                         "Chip is 0.0% in December 2014 and 68% in January 2015, then flat for five years"),
-    ))
+    v.append(channel_motion.chart("vChannelMotion", 24, 284, 900, 300, 600))
 
     v.append(note(
         "vChipNote", 940, 284, 476, 300, 610,
         "That is not an EMV migration",
-        ["Chip does not phase in here. It is 0.0% of transactions in December 2014, 68% in "
-         "January 2015, and then flat within a point of that for the next five years.",
+        ["Chip does not phase in here. It is 0.0% of transactions in December 2014 and 73.8% in "
+         "January 2015, then stays between 72% and 75% to the end of the file.",
          "The real US liability shift was October 2015 and took years to work through the "
          "estate. A switch that clean is a property of how this file was generated, not of "
          "anything a bank did.",
@@ -1082,7 +1064,8 @@ HOW_TO = {
     "pgOverview": ["Pick a year in the Year slicer; every figure follows it.",
                    "Hover a category bar for its share of spend.",
                    "Click a bar, point or row to filter the page."],
-    "pgChannels": ["The decline chart counts declined attempts only.",
+    "pgChannels": ["The dots move when the page opens. They always show every year, whatever is picked.",
+                   "The decline chart counts declined attempts only.",
                    "Hover a decline reason for its share and value."],
     "pgFraud": ["Hover a bar or column for the case counts behind the rate.",
                 "The table sets the correct and naive rates side by side."],
@@ -1192,7 +1175,9 @@ def help_pages(built: list[tuple[dict, list[dict]]]) -> list[tuple[dict, list[di
         ref = ref["visual"]["objects"]["general"][0]["properties"]["paragraphs"][0]["textRuns"][0]["value"][:2]
         pages.append(rh.PageInfo(
             name=pg["name"], title=pg["displayName"], ref=ref, question=question, audience=audience,
-            visuals=CALENDAR_VISUALS if pg["name"] == "pgCalendar" else visual_titles(visuals),
+            visuals=CALENDAR_VISUALS if pg["name"] == "pgCalendar"
+            else ["Channel mix before and since January 2015, in motion"] + visual_titles(visuals) if pg["name"] == "pgChannels"
+            else visual_titles(visuals),
             how_to=HOW_TO[pg["name"]]))
     measures = rh.measure_docs(ROOT / "Card Transactions.SemanticModel" / "definition" / "tables" / "Metrics.tmdl")
     about = rh.about_page(milestone_pbir, THEME, help_masthead, "pgAbout", "pgGuide", REPORT_INFO, pages,
@@ -1274,6 +1259,8 @@ def main() -> None:
             "section": [{"properties": {"verticalAlignment": lit("Top")}}],
             "outspacePane": [{"properties": {"expanded": lit(False)}}],
         },
+        # The AppSource visual page 02 uses. Desktop and the Service download it when the report opens.
+        "publicCustomVisuals": [milestone_html.HTML_VISUAL],
         "resourcePackages": [
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": THEME_NAME, "path": THEME_NAME, "type": "CustomTheme"},

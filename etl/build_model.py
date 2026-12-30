@@ -21,6 +21,7 @@ import time
 import uuid
 from pathlib import Path
 
+import channel_motion
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
@@ -714,6 +715,8 @@ def main() -> None:
 
     # The Metric definitions page: descriptions for every measure, three calculated tables
     # over the model's own metadata, and the page's measure table. Last, so it sees it all.
+    # Page 02's moving chart. Before the dictionary, which lists every measure.
+    channel_motion.install_model(DEFN, lambda *p: tag("channel-motion", *p))
     milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
 
     n_cols = sum(len(s["columns"]) for s in TABLES.values())

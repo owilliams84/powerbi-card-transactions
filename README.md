@@ -61,7 +61,7 @@ too. Summing it whole gives $75,213,419 against the true $73,568,575, an oversta
 **$1,644,845**, which is not an error in the data, it is the money the bank declined to move.
 
 **The chip switch is not an EMV migration.** Chip transactions are 0.0% of the file in December
-2014 and 68% in January 2015, then flat within a point of that for five years. The real US
+2014 and 73.8% in January 2015, then between 72% and 75% to the end of the file. The real US
 liability shift was October 2015 and took years. The flag is internally consistent (every chip
 transaction comes from a card the file marks as chip-enabled), but the timeline is manufactured,
 so the report describes the channel mix and stops short of calling it adoption.
@@ -106,6 +106,14 @@ declines at 2.33% against 1.50% card present.
 
 ---
 
+## The channel mix, in motion
+
+Page 02 shows the switch above as 100 dots, one for each transaction in 100: 74 of them turn from
+swipe to chip. It replaced a line chart that used 118 months to show one event. It is drawn by
+[HTML Content Secure](https://html-content.com/), a free AppSource visual certified by Microsoft,
+with CSS and no scripts; Desktop downloads it when the report opens. It ignores the year slicer,
+because a before and after needs the whole file. `etl/channel_motion.py` holds all of it.
+
 ## The calendar page
 
 Page 06 is spend as a heat-mapped calendar - `[Spend]`, approved rows only - with the approved
@@ -143,6 +151,7 @@ python etl/build_star_schema.py --source <folder with the unzipped Kaggle CSVs>
 python etl/build_model.py            # partitions read data/ from GitHub over HTTPS
 python etl/build_model.py --local    # partitions read data/ on this machine
 python etl/build_report.py
+python etl/channel_motion.py         # page 02's moving chart: check its HTML, write its DAX checks
 ```
 
 Then, with the PBIP open in Power BI Desktop:
@@ -179,10 +188,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 95 measures, all with a written description (42 had none before this page). The
+- 96 measures, all with a written description (42 had none before this page). The
   build fails on a measure without one.
-- 122 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 122.
+- 123 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 123.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 
