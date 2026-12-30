@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 616,
+    "height": 651,
     "tabOrder": 102
   },
   "visual": {
@@ -251,6 +251,25 @@
                       "fontSize": "9.5pt",
                       "color": "#000000",
                       "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The dots move when the page opens. They always show every year, whatever is picked.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
                     }
                   }
                 ]

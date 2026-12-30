@@ -8,7 +8,7 @@ re-running never churns them), and the table definitions below read as a schema.
     python etl/build_model.py --local    # partitions read data/ on this machine (offline)
 
 The fact is split one file per year and loaded as one partition per year, so a refresh pulls
-ten 4 MB files rather than one 43 MB one, and a single year can be reloaded on its own.
+ten 7 MB files rather than one 72 MB one, and a single year can be reloaded on its own.
 
 Rewrites <model>/definition/ from scratch every run.
 """
@@ -21,6 +21,7 @@ import time
 import uuid
 from pathlib import Path
 
+import channel_motion
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
@@ -67,7 +68,7 @@ TABLES = {
             "\n"
             "'In Like For Like Period' is the column that keeps 2019 honest. The file stops on\n"
             "31 October, so 2019 holds ten months. A year-on-year chart that ignores that shows\n"
-            "a 17% collapse in 2019 which is entirely the calendar; the like-for-like measures\n"
+            "an 18% collapse in 2019 which is entirely the calendar; the like-for-like measures\n"
             "filter on this column and compare January to October against January to October.",
         columns=[
             col("Date", "Date", "dateTime", key=True, format="d mmm yyyy"),
@@ -140,8 +141,8 @@ TABLES = {
     ),
     "Card": dict(
         file="dim_card.csv",
-        doc="One row per card held by a client in the panel - 490 cards across 160 clients,\n"
-            "three each on average and up to nine.\n"
+        doc="One row per card held by a client in the panel - 640 cards across 160 clients,\n"
+            "four each on average and up to eight.\n"
             "\n"
             "Card number, CVV and expiry date are dropped in the ETL. They are the columns that\n"
             "would make this extract a PCI problem rather than a dataset, and a report that\n"
@@ -181,7 +182,7 @@ TABLES = {
     "Merchant Category": dict(
         file="dim_merchant_category.csv",
         doc="The 109 merchant category codes used in this file, with the ISO description and a\n"
-            "grouping into the eleven headings a card issuer would report spend under. The\n"
+            "grouping into the thirteen headings a card issuer would report spend under. The\n"
             "grouping is mine; the codes and descriptions are the source's.",
         columns=[
             col("MCC", "MCC", "int64", key=True, format="0"),
@@ -214,7 +215,7 @@ TABLES = {
             "\n"
             "'Is Approved' is what the Spend measure filters on, and it matters: the Amount\n"
             "column is the amount that was *attempted*, and it is populated on declined rows\n"
-            "too. Summing it whole overstates spend by $929,084 over the ten years.",
+            "too. Summing it whole overstates spend by $1,644,845 over the ten years.",
         columns=[
             col("Outcome Key", "OutcomeKey", "int64", key=True, hidden=True, format="0"),
             col("Outcome", "Outcome", "string", sortBy="Outcome Sort"),
@@ -234,7 +235,7 @@ TABLES = {
             "A map fed the raw column plots one onto the other.\n"
             "\n"
             "A blank is not one thing either. Almost every blank is an online transaction with\n"
-            "no merchant location to record, but 497 card-present travel-agency rows are blank\n"
+            "no merchant location to record, but 845 card-present travel-agency rows are blank\n"
             "too; those are 'Not recorded' rather than being relabelled Online, which would\n"
             "have quietly moved card-present spend into the online channel.",
         columns=[
@@ -270,13 +271,13 @@ TABLES = {
     "Transactions": dict(
         files=[f"fact_transaction_{y}.csv" for y in YEARS],
         partition_names=[str(y) for y in YEARS],
-        doc="One row per transaction attempt - 1,017,087 of them across ten years, for the 160\n"
+        doc="One row per transaction attempt - 1,682,640 of them across ten years, for the 160\n"
             "sampled clients. Loaded as ten partitions, one per year.\n"
             "\n"
             "Amount is signed and is the amount attempted. Negative rows are refunds and\n"
-            "reversals - 4.9% of the file, and heavily concentrated in fuel and grocery, which\n"
-            "is what a pre-authorisation reversal looks like. 269 rows are exactly zero and\n"
-            "every one of them is a money transfer (MCC 4829).",
+            "reversals - 4.8% of the file, and heavily concentrated in fuel and grocery, which\n"
+            "is what a pre-authorisation reversal looks like. 1,485 rows are exactly zero,\n"
+            "all but 18 of them money transfers (MCC 4829).",
         columns=[
             col("Date", "Date", "dateTime", hidden=True, format="yyyy-mm-dd"),
             col("Hour", "Hour", "int64", format="0",
@@ -319,12 +320,12 @@ MEASURES = [
     ("Declined Transactions",
      "CALCULATE([Transactions], KEEPFILTERS('Outcome'[Is Approved] = \"No\"))", INT, None),
     ("Decline Rate %", "DIVIDE([Declined Transactions], [Transactions])", PCT2,
-     "Declines as a share of attempts. 1.50% over the ten years."),
+     "Declines as a share of attempts. 1.60% over the ten years."),
     ("Spend", f"CALCULATE(SUM('Transactions'[Amount]), {APPROVED})", USD,
      "Settled value: approved rows only, refunds netted off. This is the money figure."),
     ("Attempted Value", "SUM('Transactions'[Amount])", USD,
      "Every row including the declined ones - what a naive SUM of Amount returns. It is\n"
-     "$929,084 above Spend over the period, and the gap is not an error in the data, it is\n"
+     "$1,644,845 above Spend over the period, and the gap is not an error in the data, it is\n"
      "the money the bank declined to move."),
     ("Purchase Value", f"CALCULATE(SUM('Transactions'[Amount]), {APPROVED}, 'Transactions'[Amount] > 0)",
      USD, None),
@@ -333,7 +334,7 @@ MEASURES = [
      f"CALCULATE(SUM('Transactions'[Amount]), {APPROVED}, 'Transactions'[Amount] < 0)", USD,
      None),
     ("Refund Rate %", "DIVIDE([Refunds], [Approved Transactions])", PCT,
-     "4.9% of approved transactions are negative. Fuel and grocery account for most of them,\n"
+     "4.8% of approved transactions are negative. Fuel and grocery account for most of them,\n"
      "which is the shape of a pre-authorisation being released rather than a returned jumper."),
     ("Average Transaction",
      "DIVIDE(\n"
@@ -456,7 +457,7 @@ MEASURES = [
      "Needs the marked date table; without it DATEADD returns blank everywhere."),
     ("Spend YoY %", "DIVIDE([Spend] - [Spend PY], [Spend PY])", PCT,
      "Straight year on year, and wrong for 2019 - the file stops in October, so this reads\n"
-     "-17% for a year that is simply two months short. Use the like-for-like pair below."),
+     "-17.6% for a year that is simply two months short. Use the like-for-like pair below."),
     ("Spend LFL",
      "CALCULATE([Spend], KEEPFILTERS('Date'[In Like For Like Period] = \"Yes\"))", USD,
      "January to October only, in every year - the window all ten years share."),
@@ -714,6 +715,8 @@ def main() -> None:
 
     # The Metric definitions page: descriptions for every measure, three calculated tables
     # over the model's own metadata, and the page's measure table. Last, so it sees it all.
+    # Page 02's moving chart. Before the dictionary, which lists every measure.
+    channel_motion.install_model(DEFN, lambda *p: tag("channel-motion", *p))
     milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
 
     n_cols = sum(len(s["columns"]) for s in TABLES.values())

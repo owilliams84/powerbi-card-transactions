@@ -1,5 +1,5 @@
-/// One row per card held by a client in the panel - 490 cards across 160 clients,
-/// three each on average and up to nine.
+/// One row per card held by a client in the panel - 640 cards across 160 clients,
+/// four each on average and up to eight.
 ///
 /// Card number, CVV and expiry date are dropped in the ETL. They are the columns that
 /// would make this extract a PCI problem rather than a dataset, and a report that

@@ -4,7 +4,7 @@
 /// A map fed the raw column plots one onto the other.
 ///
 /// A blank is not one thing either. Almost every blank is an online transaction with
-/// no merchant location to record, but 497 card-present travel-agency rows are blank
+/// no merchant location to record, but 845 card-present travel-agency rows are blank
 /// too; those are 'Not recorded' rather than being relabelled Online, which would
 /// have quietly moved card-present spend into the online channel.
 table Geography

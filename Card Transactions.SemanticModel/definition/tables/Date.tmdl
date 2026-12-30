@@ -3,7 +3,7 @@
 ///
 /// 'In Like For Like Period' is the column that keeps 2019 honest. The file stops on
 /// 31 October, so 2019 holds ten months. A year-on-year chart that ignores that shows
-/// a 17% collapse in 2019 which is entirely the calendar; the like-for-like measures
+/// an 18% collapse in 2019 which is entirely the calendar; the like-for-like measures
 /// filter on this column and compare January to October against January to October.
 table Date
 	lineageTag: c640a452-5a21-5bfd-8707-28a5c079d74a
