@@ -94,6 +94,12 @@ def main() -> None:
         series={c: [r(v, 4) for v in cm[c]] for c in ["Swipe", "Chip", "Online"]},
     )
 
+    # The same change as a before and after, for the 100 dots.
+    first_chip = f.loc[f["Channel"] == "Chip", "Month"].min()
+    out["channel_switch"] = dict(month=first_chip, **{
+        k: {c: r(g["Channel"].eq(c).mean(), 6) for c in ["Swipe", "Chip", "Online"]}
+        for k, g in (("before", f[f["Month"] < first_chip]), ("since", f[f["Month"] >= first_chip]))})
+
     out["by_year"] = [dict(year=int(y), **agg(g)) for y, g in f.groupby("Year")]
     out["by_channel"] = [dict(channel=c, **agg(g)) for c, g in f.groupby("Channel")]
     out["by_category"] = sorted(
