@@ -18,7 +18,7 @@ table Metrics
 		formatString: #,0
 		lineageTag: 4bafa0be-c049-5861-8a28-5a9137c6b1a5
 
-	/// Declines as a share of attempts. 1.50% over the ten years.
+	/// Declines as a share of attempts. 1.60% over the ten years.
 	measure 'Decline Rate %' = DIVIDE([Declined Transactions], [Transactions])
 		formatString: 0.00%
 		lineageTag: 853ca00d-3b9c-54da-bf84-dad574970feb
@@ -29,7 +29,7 @@ table Metrics
 		lineageTag: da6f2ffa-ab8e-5d75-afcd-2360c0f467c4
 
 	/// Every row including the declined ones - what a naive SUM of Amount returns. It is
-	/// $929,084 above Spend over the period, and the gap is not an error in the data, it is
+	/// $1,644,845 above Spend over the period, and the gap is not an error in the data, it is
 	/// the money the bank declined to move.
 	measure 'Attempted Value' = SUM('Transactions'[Amount])
 		formatString: \$#,0
@@ -50,7 +50,7 @@ table Metrics
 		formatString: \$#,0
 		lineageTag: 3db50a47-e614-5201-a9ad-95360376b28b
 
-	/// 4.9% of approved transactions are negative. Fuel and grocery account for most of them,
+	/// 4.8% of approved transactions are negative. Fuel and grocery account for most of them,
 	/// which is the shape of a pre-authorisation being released rather than a returned jumper.
 	measure 'Refund Rate %' = DIVIDE([Refunds], [Approved Transactions])
 		formatString: 0.0%
@@ -246,7 +246,7 @@ table Metrics
 		lineageTag: 4d805846-4dfe-50ba-aa83-25eb34233e9a
 
 	/// Straight year on year, and wrong for 2019 - the file stops in October, so this reads
-	/// -17% for a year that is simply two months short. Use the like-for-like pair below.
+	/// -17.6% for a year that is simply two months short. Use the like-for-like pair below.
 	measure 'Spend YoY %' = DIVIDE([Spend] - [Spend PY], [Spend PY])
 		formatString: 0.0%
 		lineageTag: 408078c2-7872-5270-9dad-5e752c818196

@@ -1,5 +1,5 @@
 /// The 109 merchant category codes used in this file, with the ISO description and a
-/// grouping into the eleven headings a card issuer would report spend under. The
+/// grouping into the thirteen headings a card issuer would report spend under. The
 /// grouping is mine; the codes and descriptions are the source's.
 table 'Merchant Category'
 	lineageTag: 903b9e21-02b5-5983-92e7-772cb51bba36

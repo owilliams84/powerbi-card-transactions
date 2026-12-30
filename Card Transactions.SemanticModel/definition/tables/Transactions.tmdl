@@ -1,10 +1,10 @@
-/// One row per transaction attempt - 1,017,087 of them across ten years, for the 160
+/// One row per transaction attempt - 1,682,640 of them across ten years, for the 160
 /// sampled clients. Loaded as ten partitions, one per year.
 ///
 /// Amount is signed and is the amount attempted. Negative rows are refunds and
-/// reversals - 4.9% of the file, and heavily concentrated in fuel and grocery, which
-/// is what a pre-authorisation reversal looks like. 269 rows are exactly zero and
-/// every one of them is a money transfer (MCC 4829).
+/// reversals - 4.8% of the file, and heavily concentrated in fuel and grocery, which
+/// is what a pre-authorisation reversal looks like. 1,485 rows are exactly zero,
+/// all but 18 of them money transfers (MCC 4829).
 table Transactions
 	lineageTag: 9aa19dff-dc3a-5210-9edf-43694f2d620c
 

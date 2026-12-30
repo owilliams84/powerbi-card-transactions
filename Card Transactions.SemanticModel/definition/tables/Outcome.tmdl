@@ -5,7 +5,7 @@
 ///
 /// 'Is Approved' is what the Spend measure filters on, and it matters: the Amount
 /// column is the amount that was *attempted*, and it is populated on declined rows
-/// too. Summing it whole overstates spend by $929,084 over the ten years.
+/// too. Summing it whole overstates spend by $1,644,845 over the ten years.
 table Outcome
 	lineageTag: 794fba01-a7b8-55f4-b7a8-0a36064a29d4
 
