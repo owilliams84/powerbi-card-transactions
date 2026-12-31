@@ -7,7 +7,7 @@ from source: the star schema, the TMDL model and the PBIR report each come out o
 before it is drawn.
 
 **Report:** About and How to use, then Overview, Channels, Fraud, Customers, Geography, Calendar and Definitions.
-**Model:** 10 tables, 77 columns, 48 measures, 8 relationships, 18 partitions.
+**Model:** 10 tables, 77 columns, 97 measures, 8 relationships, 18 partitions.
 
 ---
 
@@ -114,6 +114,20 @@ swipe to chip. It replaced a line chart that used 118 months to show one event. 
 with CSS and no scripts; Desktop downloads it when the report opens. It ignores the year slicer,
 because a before and after needs the whole file. `etl/channel_motion.py` holds all of it.
 
+## The headline cards
+
+Page 01's five cards are one DAX measure that returns HTML, drawn by the same visual as the channel mix.
+
+- **Each card is the latest twelve months in view against the twelve before**, so a slicer never leaves
+  a part-year compared with a full one. Where there is no earlier year the card says so.
+- **What they give up.** They do not sort, export or cross-filter.
+
+`etl/html_panels.py` holds the templates and the stylesheet. `etl/html_panels_preview.py` works every
+figure out again in pandas, draws the panels without Power BI and writes
+`etl/checks/verify_html_panels.dax`: 18 checks that the model returns exactly that HTML, for the slicer choices listed in the file.
+
+---
+
 ## The calendar page
 
 Page 06 is spend as a heat-mapped calendar - `[Spend]`, approved rows only - with the approved
@@ -152,6 +166,7 @@ python etl/build_model.py            # partitions read data/ from GitHub over HT
 python etl/build_model.py --local    # partitions read data/ on this machine
 python etl/build_report.py
 python etl/channel_motion.py         # page 02's moving chart: check its HTML, write its DAX checks
+python etl/html_panels_preview.py    # page 01's cards: the same
 ```
 
 Then, with the PBIP open in Power BI Desktop:
@@ -188,10 +203,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 96 measures, all with a written description (42 had none before this page). The
+- 97 measures, all with a written description (42 had none before this page). The
   build fails on a measure without one.
-- 123 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 123.
+- 128 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 128.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 

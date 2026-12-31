@@ -23,9 +23,11 @@ import channel_motion
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
+import html_panels
 import milestone_icons
 import milestone_calendar
 import milestone_html
+import milestone_kpi
 import milestone_pbir
 import report_help as rh
 from calendar_config import CALENDAR
@@ -487,23 +489,20 @@ def page_overview() -> tuple[dict, list[dict]]:
         "Card transactions, 2010 to 2019",
         "A 160-cardholder panel from a US card issuer's book: 1,682,640 attempts on 640 cards "
         "over ten years. Spend counts approved transactions only - Amount is populated on "
-        "declines too. Every figure follows the year slicer.",
+        "declines too. The cards show the last twelve months in view.",
         "01 / OVERVIEW",
     )
     v.append(slicer("vYearOvr", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"))
     v.append(kpi_card("vPeriodOvr", SL2_X, SL_Y, SL2_W, SL_H, 410,
                       [m("Report Period", "Figures for")], value_size=11.0))
 
-    v.append(kpi_card("vKpiOvr", 24, 176, 1392, 92, 500, [
-        m("Approved Transactions", "Approved"),
-        m("Spend", "Spend"),
-        m("Average Transaction", "Average purchase"),
-        m("Decline Rate %", "Decline rate"),
-        m("Fraud Rate per 10k", "Fraud per 10k"),
-    ], icons=["card-check", "coin", "receipt", "cancel", "shield-alert"]))
+    # Markup and measures in html_panels.py.
+    v.append(milestone_html.html(
+        "vKpiOvr", 24, 176, 1392, milestone_kpi.HEIGHT, 500, html_panels.ENTITY, html_panels.CARDS_MEASURE,
+        milestone_kpi.CSS, "Cards: approved transactions, spend, average purchase, decline rate and fraud per 10,000, each with the change on the year before and both years by month.", "Nothing matches these choices."))
 
     v.append(visual(
-        "vTrend", "lineChart", 24, 284, 900, 300, 600,
+        "vTrend", "lineChart", 24, 364, 900, 248, 600,
         query={
             "queryState": {
                 "Category": {"projections": [column("Date", "Month Start", "Month")]},
@@ -525,7 +524,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(table_visual(
-        "vYears", 940, 284, 476, 300, 610,
+        "vYears", 940, 364, 476, 248, 610,
         [
             column("Date", "Year"),
             m("Approved Transactions", "Approved"),
@@ -540,7 +539,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(visual(
-        "vCategory", "barChart", 24, 600, 452, 276, 620,
+        "vCategory", "barChart", 24, 628, 452, 248, 620,
         query={
             "queryState": {
                 "Category": {"projections": [column("Merchant Category", "Category Group")]},
@@ -560,7 +559,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(visual(
-        "vChannelMix", "hundredPercentStackedColumnChart", 492, 600, 452, 276, 630,
+        "vChannelMix", "hundredPercentStackedColumnChart", 492, 628, 452, 248, 630,
         query={
             "queryState": {
                 "Category": {"projections": [column("Date", "Year")]},
@@ -579,7 +578,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(visual(
-        "vHour", "columnChart", 960, 600, 456, 276, 640,
+        "vHour", "columnChart", 960, 628, 456, 248, 640,
         query={
             "queryState": {
                 "Category": {"projections": [column("Transactions", "Hour")]},
@@ -1061,7 +1060,7 @@ def page_definitions() -> tuple[dict, list[dict]]:
 # What each page's interactions are, written here beside the pages that create them: when an
 # interaction changes, change its line in the same edit.
 HOW_TO = {
-    "pgOverview": ["Pick a year in the Year slicer; every figure follows it.",
+    "pgOverview": ["The cards show the last twelve months in view; pick a year to move them.",
                    "Hover a category bar for its share of spend.",
                    "Click a bar, point or row to filter the page."],
     "pgChannels": ["The dots move when the page opens. They always show every year, whatever is picked.",
@@ -1160,7 +1159,8 @@ def help_masthead(slug: str, title: str, ref: str, period_measure: str | None = 
 def visual_titles(visuals: list[dict]) -> list[str]:
     """rh.chart_titles, counting the 100% stacked columns as the column charts they are."""
     as_column = [{**v, "visual": {**v["visual"], "visualType": "columnChart"}}
-                 if v["visual"]["visualType"] == "hundredPercentStackedColumnChart" else v for v in visuals]
+                 if v["visual"]["visualType"] == "hundredPercentStackedColumnChart" else v
+                 for v in milestone_kpi.titled(visuals, html_panels.HELP)]
     return rh.chart_titles(as_column)
 
 

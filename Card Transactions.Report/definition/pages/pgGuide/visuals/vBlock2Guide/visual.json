@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 651,
+    "height": 669,
     "tabOrder": 102
   },
   "visual": {
@@ -186,7 +186,7 @@
                     }
                   },
                   {
-                    "value": "Pick a year in the Year slicer; every figure follows it.",
+                    "value": "The cards show the last twelve months in view; pick a year to move them.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

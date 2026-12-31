@@ -3,10 +3,10 @@
   "name": "vChannelMix",
   "position": {
     "x": 492,
-    "y": 600,
+    "y": 628,
     "z": 630,
     "width": 452,
-    "height": 276,
+    "height": 248,
     "tabOrder": 630
   },
   "visual": {
