@@ -3,10 +3,10 @@
   "name": "vHour",
   "position": {
     "x": 960,
-    "y": 600,
+    "y": 628,
     "z": 640,
     "width": 456,
-    "height": 276,
+    "height": 248,
     "tabOrder": 640
   },
   "visual": {
